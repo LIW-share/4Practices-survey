@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 4 Practices — Self-Assessment</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f4f0;
+    color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2rem;
+    max-width: 680px;
+    width: 100%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    margin-bottom: 6px;
+  }
+
+  h1 { font-size: 26px; font-weight: 600; margin-bottom: 1rem; }
+  h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+
+  .intro-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .practice-list { display: grid; gap: 10px; margin-bottom: 2rem; }
+
+  .practice-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #e8e6e0;
+    background: #fff;
+    font-size: 15px;
+  }
+
+  .badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .progress-pip {
+    height: 4px;
+    width: 28px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 1.5rem;
+  }
+
+  .items-grid { display: grid; gap: 12px; margin-bottom: 1.5rem; }
+
+  .item-row {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #e8e6e0;
+    background: #fff;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .item-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+
+  .item-labels span { flex: 1; }
+  .item-labels span:last-child { text-align: right; }
+
+  .number-row {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .num-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.1s;
+    flex-shrink: 0;
+  }
+
+  .num-btn:hover { border-color: #aaa; color: #333; }
+  .num-btn.selected { border: none; color: #fff; font-weight: 600; }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .total-display { font-size: 15px; color: #666; }
+  .total-display strong { font-size: 20px; }
+
+  .btn-row { display: flex; gap: 8px; }
+
+  .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+  }
+
+  .btn:hover { background: #f5f4f0; }
+
+  .btn-primary {
+    border: none;
+    color: #fff;
+  }
+
+  .btn-primary:disabled {
+    background: #e0deda !important;
+    color: #aaa;
+    cursor: not-allowed;
+  }
+
+  /* Results */
+  .results-grid { display: grid; gap: 10px; margin-bottom: 2rem; }
+
+  .result-row {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #e8e6e0;
+    background: #fff;
+  }
+
+  .result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .result-name-group { display: flex; align-items: center; gap: 8px; }
+  .result-name { font-size: 15px; font-weight: 500; }
+
+  .pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .result-score { font-size: 18px; font-weight: 600; }
+  .result-score span { font-size: 13px; font-weight: 400; color: #888; }
+
+  .bar-track {
+    height: 6px;
+    border-radius: 3px;
+    background: #f0ede8;
+  }
+
+  .bar-fill {
+    height: 6px;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  .restart-note {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.5rem 1rem; }
+    .num-btn { width: 29px; height: 29px; font-size: 12px; }
+    .item-labels { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+
+<script>
+const practices = [
+  {
+    id: "present", title: "Be present",
+    color: "#783BE8", light: "#F0E8FD", textColor: "#4A1F9E",
+    description: "Being present means, present to myself, present to my bias, present to others, and to the wider picture. By not being fully present, we miss information either internally (how we are feeling or our patterns of thought) or externally (how others are responding). We also miss the opportunity to be curious.",
+    link: "https://view.genially.com/651f3cafca2dcc00115cd91c",
+    items: [
+      { left: "I dwell on the past/worry about the future", right: "I'm in the moment" },
+      { left: "I get distracted", right: "I find it easy to focus" },
+      { left: "I'm easily frustrated", right: "I'm mostly happy" },
+      { left: "I'm slow to notice things", right: "I quickly pick up on emotions" },
+    ]
+  },
+  {
+    id: "curious", title: "Stay curious",
+    color: "#63D1C3", light: "#E4F8F6", textColor: "#2A8C82",
+    description: "Staying curious means always asking questions with a genuine intent to learn, always listening. Without being curious, we are more likely to rely solely on our perspective or the limited information we already have. This can lead to bias, narrow our available choices or mean we don't hear diverse viewpoints.",
+    link: "https://view.genially.com/651f737dca2dcc00117fd250",
+    items: [
+      { left: "I tell first", right: "I ask first" },
+      { left: "I ask questions to lead people to the answer", right: "I ask open questions to learn" },
+      { left: "I make quick judgements", right: "I hold an open mind" },
+      { left: "I like to share my ideas", right: "I am content just to listen" },
+    ]
+  },
+  {
+    id: "choices", title: "Make conscious choices",
+    color: "#F6CF38", light: "#FEF8E0", textColor: "#A6870A",
+    description: "Instead of operating on autopilot, be deliberate and proactive about the decisions you make. If we don't make our choices consciously, we may just be operating in the same way we always have and will get the same result. Having new information and perspectives, and pausing to think about our choices, can lead to better decisions and better outcomes.",
+    link: "https://view.genially.com/651f8229ca2dcc0011895752",
+    items: [
+      { left: "I do things last minute", right: "I'm well planned" },
+      { left: "Things just happen to me", right: "I'm proactive" },
+      { left: "I make assumptions", right: "I use data to inform my decisions" },
+      { left: "I'm impulsive", right: "I make clear choices" },
+    ]
+  },
+  {
+    id: "experimenting", title: "Keep experimenting",
+    color: "#559EE2", light: "#E4F1FC", textColor: "#1E6AAF",
+    description: "You're not expected to get it 100% right. You're not expected to know the answer. But simply practising and learning from the impact that you have, then building on that learning is what the whole idea of experimenting is all about. If we don't experiment, we risk either not trying new things or waiting for the conditions to be perfect before implementing something.",
+    link: "https://view.genially.com/654327072d5aed00113e846c",
+    items: [
+      { left: "Mistakes are best forgotten", right: "I see mistakes as an opportunity to learn" },
+      { left: "I have a set way of doing things", right: "I'm always trying new things" },
+      { left: "Feedback equals failure", right: "I love getting feedback" },
+      { left: "I'm risk averse", right: "I'm excited by not knowing" },
+    ]
+  }
+];
+
+let step = 0; // 0=intro, 1-4=practice, 5=results
+let scores = {}; // { practiceId: { itemIdx: value } }
+
+function setScore(pid, idx, val) {
+  if (!scores[pid]) scores[pid] = {};
+  scores[pid][idx] = val;
+  render();
+}
+
+function practiceTotal(pid) {
+  return Object.values(scores[pid] || {}).reduce((a, b) => a + b, 0);
+}
+
+function practiceComplete(pid, items) {
+  const ps = scores[pid] || {};
+  return items.every((_, i) => ps[i] !== undefined);
+}
+
+function goTo(s) { step = s; render(); window.scrollTo(0, 0); }
+
+function render() {
+  const app = document.getElementById("app");
+
+  if (step === 0) {
+    app.innerHTML = `
+      <p class="label">Self-assessment</p>
+      <h1>The 4 Practices</h1>
+      <p class="intro-desc">This assessment covers four practices. For each one, rate yourself on four continuums from 1–10. Your total score per practice reveals your strongest area and where you might focus next.</p>
+      <div class="practice-list">
+        ${practices.map((p, i) => `
+          <div class="practice-item">
+            <div class="badge" style="background:${p.light};color:${p.textColor}">${i+1}</div>
+            <span>${p.title}</span>
+          </div>
+        `).join("")}
+      </div>
+      <button class="btn btn-primary" style="background:${practices[0].color}" onclick="goTo(1)">Start assessment</button>
+    `;
+    return;
+  }
+
+  if (step === 5) {
+    const sorted = [...practices].sort((a, b) => practiceTotal(b.id) - practiceTotal(a.id));
+    const max = practiceTotal(sorted[0].id);
+    const min = practiceTotal(sorted[sorted.length - 1].id);
+    app.innerHTML = `
+      <p class="label">Your results</p>
+      <h1>4 Practices scores</h1>
+      <p class="intro-desc" style="margin-bottom:1.25rem">Scores out of 40. Higher = stronger in that practice.</p>
+      <div class="results-grid">
+        ${sorted.map(p => {
+          const total = practiceTotal(p.id);
+          const pct = Math.round((total / 40) * 100);
+          const isTop = total === max;
+          const isLow = total === min && min !== max;
+          return `
+            <div class="result-row" style="border-color:${isTop ? p.color : '#e8e6e0'};border-width:${isTop ? '2px' : '1px'}">
+              <div class="result-header">
+                <div class="result-name-group">
+                  <span class="result-name">${p.title}</span>
+                  ${isTop ? `<span class="pill" style="background:${p.light};color:${p.textColor}">strongest</span>` : ""}
+                  ${isLow ? `<span class="pill" style="background:#f0ede8;color:#888">focus area</span>` : ""}
+                </div>
+                <span class="result-score" style="color:${p.color}">${total}<span>/40</span></span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="background:${p.color};width:${pct}%"></div>
+              </div>
+              ${isLow ? `<p style="font-size:13px;color:#666;line-height:1.6;margin-top:12px;padding-top:12px;border-top:1px solid #f0ede8">${p.description} <a href="${p.link}" target="_blank" style="color:#666;text-decoration:underline;font-weight:600">For practical tips to strengthen this practice, click here.</a></p>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+      <p class="restart-note">Results are not saved. To keep a record, take a screenshot before closing this page.</p>
+      <div class="btn-row">
+        <button class="btn" onclick="scores={};goTo(0)">Start over</button>
+        <button class="btn" onclick="goTo(1)">Review answers</button>
+      </div>
+    `;
+    return;
+  }
+
+  const p = practices[step - 1];
+  const ps = scores[p.id] || {};
+  const complete = practiceComplete(p.id, p.items);
+  const total = Object.values(ps).reduce((a, b) => a + b, 0);
+
+  app.innerHTML = `
+    <div class="progress-row">
+      <span class="label" style="margin:0">Practice ${step} of 4</span>
+      ${[1,2,3,4].map(i => `
+        <div class="progress-pip" onclick="goTo(${i})"
+          style="background:${i === step ? p.color : i < step ? '#B4B2A9' : '#e0deda'}"></div>
+      `).join("")}
+    </div>
+    <h2 style="color:${p.color};margin-top:8px">${p.title}</h2>
+    <p class="step-desc">Select a number for each line — 1 matches the left, 10 matches the right.</p>
+    <div class="items-grid">
+      ${p.items.map((item, i) => `
+        <div class="item-row" style="border-color:${ps[i] !== undefined ? p.color + '60' : '#e8e6e0'};background:${ps[i] !== undefined ? p.light + '55' : '#fff'}">
+          <div class="item-labels">
+            <span>${item.left}</span>
+            <span>${item.right}</span>
+          </div>
+          <div class="number-row">
+            ${[1,2,3,4,5,6,7,8,9,10].map(n => `
+              <button class="num-btn${ps[i] === n ? ' selected' : ''}"
+                style="${ps[i] === n ? `background:${p.color}` : ''}"
+                onclick="setScore('${p.id}',${i},${n})">${n}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="footer-row">
+      <div class="total-display">
+        ${complete ? `Total: <strong style="color:${p.color}">${total}</strong>/40` : ""}
+      </div>
+      <div class="btn-row">
+        ${step > 1 ? `<button class="btn" onclick="goTo(${step - 1})">Back</button>` : ""}
+        <button class="btn btn-primary" style="background:${p.color}"
+          onclick="goTo(${step < 4 ? step + 1 : 5})"
+          ${!complete ? "disabled" : ""}>
+          ${step === 4 ? "See results" : "Next practice"}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>
